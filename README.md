@@ -9,6 +9,15 @@ Demo video (70 s, MP4): <https://github.com/ghantapavan93/verity/releases/downlo
 One answer in it is live (qwen3:8b on a laptop, wait shortened and labelled); one is scripted from the red-team tests
 and labelled so. [docs/DEMO.md](docs/DEMO.md) maps each step to the code, tests and API behind it.
 
+## Who it is for
+
+Someone who reviews supplier or customer contracts before signing, such as a buyer or an operations lead checking a
+liability cap, a notice period or a termination right. Their decision is to sign, renegotiate or escalate to counsel.
+The failure Verity is built against is a confident summary that quotes the right clause and inverts it ("shall not be
+liable" read as "is liable"). An answer whose reading code cannot check stays labelled as the model's, so it goes to a
+person instead of being presented as checked. This is a prototype: the contracts in its tests and demo are public
+(CUAD) or written for testing.
+
 Verity is an independent project by Pavankalyan Ghanta.
 
 ## Approach

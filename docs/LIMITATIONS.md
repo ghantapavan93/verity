@@ -165,8 +165,8 @@ discussed. Last reviewed 2026-12-07 (final).
 - **A few backend tests time themselves by the wall clock** (the API starting within its limit, a 2 MB paragraph read
   in under 2 s, Hypothesis's 200 ms deadline). On a heavily loaded machine they can fail and then pass when run
   alone, as three did on 2026-12-06.
-- **No CI run is recorded here.** `.github/workflows/checks.yml` is committed and runs on push. Every check also runs
-  locally (see the README).
+- **CI runs the checks on every push.** `.github/workflows/checks.yml` runs them; the results are on the repository's
+  Actions tab. Every check also runs locally (see the README).
 
 ## Model and runtime
 
