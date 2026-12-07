@@ -30,7 +30,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.5.0",
-    "jsdom": "^29.1.1",
+    "jsdom": "^31.0.1",
     "openapi-typescript": "^7.13.0",
     "prettier": "3.9.9",
     "typescript": "^5",
