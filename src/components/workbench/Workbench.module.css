@@ -1,0 +1,2436 @@
+/* The workbench: the rail, the contract on paper, the questions beside it and the evidence sheet. Every colour,
+   radius and duration comes from globals.css. The landing and the door have their own sheet (landing/Landing.module.css).
+
+   One rule for weight: the contract is the heaviest thing on screen, the status words are next, everything else
+   is quiet. Hairlines separate; shadows are kept for the paper. */
+
+.root {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.root::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(900px 520px at 70% -10%, var(--bg-glow), transparent 70%);
+}
+
+.hiddenInput {
+  display: none;
+}
+
+/* ---- brand ---- */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wordmark {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+/* ---- the shell: rail and main region ---- */
+
+.workspace {
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 0 14px;
+  border-right: 1px solid var(--hairline);
+  background: var(--rail-bg);
+}
+
+.railMark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.railMark:hover {
+  background: var(--surface-2);
+}
+
+.railButton {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: 0;
+  background: transparent;
+  color: var(--text-3);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+.railButton:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.railActive {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.railActive::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 9px;
+  bottom: 9px;
+  width: 2px;
+  border-radius: 0 2px 2px 0;
+  background: var(--accent);
+}
+
+.railSpacer {
+  flex: 1;
+}
+
+.railFoot {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  user-select: all;
+}
+
+.main {
+  min-width: 0;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.split {
+  display: grid;
+  height: 100vh;
+  height: 100dvh;
+  min-width: 0;
+}
+
+/* ---- the contract on paper ---- */
+
+.docPane {
+  position: relative;
+  overflow-y: auto;
+  padding: 28px 32px 72px;
+  scrollbar-gutter: stable;
+  overscroll-behavior-y: contain;
+  scroll-padding-top: 72px;
+}
+
+.docHeader {
+  max-width: 740px;
+  margin: 0 auto 20px;
+}
+
+/* ---- the spine: where the run's evidence sits in the contract, the height of the pane ---- */
+
+.spine {
+  position: sticky;
+  top: 12px;
+  float: right;
+  z-index: 2;
+  width: 22px;
+  height: calc(100vh - 96px);
+  height: calc(100dvh - 96px);
+  margin: 0 -6px 0 0;
+}
+
+.spineRule {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 10px;
+  width: 1px;
+  background: var(--border);
+}
+
+/* The button is a 24 x 14 px target with the 15 x 7 px mark drawn inside it (it was the mark alone). 14 px, not 24: a
+   taller target let neighbouring passages (§5.3, §5.3.1) swallow each other's clicks (round 2). */
+.spineTick {
+  position: absolute;
+  left: -1px;
+  width: 24px;
+  height: 14px;
+  margin-top: -7px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.spineTick::before {
+  content: "";
+  position: absolute;
+  top: 3.5px;
+  left: 4px;
+  width: 15px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--accent-line);
+  transition:
+    background var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+
+/* A provision read for a point reported as not found: outlined, not filled; not evidence. */
+.spineTickRead::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--text-3);
+}
+
+.spineTick:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+
+.spineTick:hover::before {
+  background: var(--accent-soft);
+  transform: scaleX(1.3);
+}
+
+.spineTickCurrent::before {
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-tint);
+}
+
+.docKicker {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.docTitle {
+  margin: 6px 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.docMeta {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.docNote,
+.docNotice {
+  display: flex;
+  gap: 10px;
+  margin: 12px 0 0;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.docNote::before,
+.docNotice::before {
+  content: "";
+  flex: none;
+  width: 3px;
+  margin: 2px 0;
+  border-radius: 2px;
+  background: var(--status-review-border);
+}
+
+.paper {
+  max-width: 740px;
+  margin: 0 auto;
+  background: var(--doc-bg);
+  color: var(--doc-text);
+  border-radius: 3px;
+  box-shadow:
+    0 0 0 1px var(--doc-edge),
+    var(--doc-shadow);
+  padding: 64px 72px 80px;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.75;
+  font-optical-sizing: auto;
+}
+
+.paper p {
+  margin: 0 0 12px;
+}
+
+.docHeading {
+  margin: 0 0 26px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.clause {
+  margin: 0 -18px;
+  padding: 10px 18px;
+  border-radius: 2px;
+  transition:
+    background 900ms var(--ease),
+    box-shadow 900ms var(--ease);
+}
+
+.clauseLit {
+  background: var(--doc-lit);
+  box-shadow: inset 2px 0 0 var(--doc-lit-line);
+  transition-duration: var(--dur-fast);
+}
+
+/* An invisible character an older reading still holds, shown by name instead of acting on the text around it. */
+.invisibleMark {
+  display: inline-block;
+  margin: 0 1px;
+  padding: 0 3px;
+  border: 1px dashed var(--doc-mark-line);
+  border-radius: 3px;
+  font: 500 12px/1.3 var(--font-mono);
+  color: inherit;
+  vertical-align: 1px;
+}
+
+/* A later part of a section the reading split for length: marked as such, never printed as a heading the document has. */
+.partContinued {
+  margin: 14px 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--doc-text-2);
+  font-style: italic;
+}
+
+.clauseTitle {
+  margin: 20px 0 6px;
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+.clauseNumber {
+  display: inline-block;
+  min-width: 40px;
+  color: var(--doc-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.clauseBody {
+  white-space: pre-line;
+}
+
+/* The passage a finding cites: brass under the words, drawn in once when it is marked. */
+/* A provision the model read for a point it reports as not found: underlined, never filled like evidence. */
+.passageRead {
+  color: inherit;
+  background: none;
+  text-decoration: underline dotted var(--doc-text-2);
+  text-underline-offset: 3px;
+}
+
+.passage {
+  color: inherit;
+  padding: 1px 1px;
+  border-radius: 2px;
+  background-color: transparent;
+  background-image: linear-gradient(var(--doc-mark), var(--doc-mark));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  box-shadow: inset 0 -1.5px 0 var(--doc-mark-line);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  animation: passage-sweep 700ms var(--ease) both;
+}
+
+@keyframes passage-sweep {
+  from {
+    background-size: 0% 100%;
+    box-shadow: inset 0 0 0 transparent;
+  }
+}
+
+.paperNote {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--doc-edge);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--doc-text-2);
+}
+
+.divider {
+  position: relative;
+  display: grid;
+  place-items: center;
+  cursor: col-resize;
+  outline: none;
+}
+
+.divider::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--hairline);
+}
+
+.dividerHandle {
+  position: relative;
+  width: 3px;
+  height: 32px;
+  border-radius: 3px;
+  background: var(--text-4);
+  transition:
+    background var(--dur-fast) var(--ease),
+    height var(--dur-fast) var(--ease);
+}
+
+.divider:hover .dividerHandle,
+.divider:focus-visible .dividerHandle {
+  background: var(--accent);
+  height: 52px;
+}
+
+/* ---- the questions pane ---- */
+
+.assistantPane {
+  position: relative;
+  display: grid;
+  /* One declared column, as .workspace and .split declare theirs: the implicit auto track grew to the widest row that
+     does not scroll (a long document name in the header), and the hidden overflow clipped every row (2026-10-30). */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  min-width: 0;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--assistant-bg);
+  border-left: 1px solid var(--hairline);
+  /* Only the body and evidence sheet scroll. A hidden-overflow ancestor can still be scrolled by focus or scrollIntoView,
+     moving the entire sheet and its close button above the viewport. Clip keeps the shell fixed. */
+  overflow: clip;
+}
+
+.assistantHeader {
+  position: relative;
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.assistantTitleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.assistantTitle {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.kbdHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 7px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.kbdHint:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.scope {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.scopeLabel {
+  margin-right: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  background: var(--chip-bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 12px;
+  padding: 3px 8px 3px 10px;
+  border-radius: 6px;
+  font-family: var(--font-sans);
+}
+
+.chipGhost {
+  background: transparent;
+  color: var(--text-2);
+  border-style: dashed;
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.chipGhost:hover {
+  color: var(--text);
+  border-color: var(--accent-line);
+}
+
+.chipText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+.chipRemove {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--text-3);
+  cursor: pointer;
+  padding: 0;
+}
+
+.chipRemove:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.popover {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: calc(100% - 4px);
+  z-index: 7;
+  background: var(--glass-opaque);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-m);
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.8);
+  padding: 14px;
+  transform-origin: top left;
+}
+
+.popoverLabel {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.popoverInput {
+  width: 100%;
+  margin-top: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 9px 11px;
+  font: 14px/1.5 var(--font-sans);
+  resize: vertical;
+  outline: none;
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
+}
+
+.popoverInput:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(216, 180, 106, 0.08);
+}
+
+.popoverBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-top: 10px;
+}
+
+.popoverHint {
+  flex: 1 1 160px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-3);
+}
+
+.popoverActions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.primaryButton {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.primaryButton:hover {
+  background: #fff;
+}
+
+.ghostButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+.ghostButton:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.assistantBody {
+  overflow-y: auto;
+  min-height: 0;
+  padding: 4px 22px 20px;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+  scroll-padding-block: 16px;
+}
+
+.assistantIdle {
+  padding-top: 28px;
+}
+
+.assistantKicker {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.assistantPrompt {
+  margin: 8px 0 18px;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.actionList {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--hairline);
+}
+
+.actionItem {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 8px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--text-2);
+  padding: 11px 2px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.actionIndex {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-4);
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.actionArrow {
+  color: var(--text-4);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity var(--dur-fast) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.actionItem:hover {
+  color: var(--text);
+}
+
+.actionItem:hover .actionIndex {
+  color: var(--accent);
+}
+
+.actionItem:hover .actionArrow {
+  opacity: 1;
+  transform: none;
+  color: var(--accent-soft);
+}
+
+.thread {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 18px;
+}
+
+/* The question asked, as the heading of what follows. */
+.userTurn {
+  padding: 0 0 14px;
+  border-bottom: 1px solid var(--hairline);
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+  color: var(--text);
+}
+
+.userTurn::before {
+  content: "Question";
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+/* ---- status: a dot, a word, a tone ---- */
+
+.statusChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  max-width: 100%;
+  min-height: 22px;
+  padding: 3px 8px 3px 7px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.005em;
+}
+
+/* The dot keeps its size when a long label wraps beside it. */
+.statusChip::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.statusReview {
+  background: var(--status-review-bg);
+  color: var(--status-review-text);
+  border-color: var(--status-review-border);
+}
+
+.statusPass {
+  background: var(--status-pass-bg);
+  color: var(--status-pass-text);
+  border-color: var(--status-pass-border);
+}
+
+.statusMuted {
+  background: var(--status-muted-bg);
+  color: var(--status-muted-text);
+  border-color: var(--status-muted-border);
+}
+
+.statusMuted::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+/* "Not found in the sections read": the model's report of an absence, outlined and dashed, not an answer's chip. */
+.statusAbsent {
+  background: transparent;
+  color: var(--text-2);
+  border-color: var(--border-strong);
+  border-style: dashed;
+}
+
+.statusAbsent::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+.statusBad {
+  background: var(--status-bad-bg);
+  color: var(--status-bad-text);
+  border-color: var(--status-bad-border);
+}
+
+/* ---- a finding ---- */
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.result {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  padding: 16px 16px 6px;
+}
+
+/* Wraps: in a narrow panel (768 px) the status chip went past the card's edge (release review, 2026-10-08). */
+.resultHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.resultTopic {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+
+.resultText {
+  margin: 10px 0 12px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* The model's own sentence behind a not-found finding: secondary, collapsed, and labelled as the model's (m10). */
+.withheld {
+  margin: -4px 0 12px;
+  padding: 8px 12px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-m);
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.withheld summary {
+  cursor: pointer;
+  color: var(--text-2);
+}
+
+.withheldText {
+  margin: 8px 0 4px;
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.withheldNote {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.evidenceList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+
+.evidenceHead {
+  padding: 2px 0 2px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.citationRow {
+  /* The label on its own line and the whole excerpt under it: the passage is read, not glimpsed. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 3px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-sunken);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.citationRow:hover {
+  border-color: var(--accent-line);
+  background: var(--accent-tint);
+}
+
+/* The words in which a replaced clause and its replacement differ (RelationNotes, lib/diff): the same mark on both
+   sides, so neither reads as struck out or approved. */
+.changed {
+  background: var(--accent-tint);
+  color: var(--text);
+  font-style: normal;
+  border-radius: 2px;
+  box-shadow: inset 0 -1px 0 var(--accent-line);
+}
+
+.contrastNote {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+/* Read the surrounding source without leaving the finding at any width. */
+.quoteContext {
+  margin-top: 6px;
+  font-size: 12.5px;
+}
+
+.quoteContext summary {
+  min-height: 40px;
+  padding: 10px 0;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.quoteContextText {
+  margin: 4px 0;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+
+.quoteContextText strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* A passage shown where it cannot be opened (the evidence sheet on a phone): read, not pressed. */
+.citationStatic,
+.citationStatic:hover {
+  cursor: default;
+  border-color: var(--border);
+  background: var(--bg-sunken);
+}
+
+.citationLabel {
+  font-size: 12.5px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.citationExcerpt {
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.valueNote {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+/* The contract's own statements about the quoted clauses (RelationNotes): set off by a rule beside the passages, not a
+   panel of their own. A statement that asks for review takes the review tone; one that only informs stays quiet. */
+.relations {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.relation {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 10px;
+  border-left: 2px solid var(--hairline);
+}
+
+.relation[data-effect="replaced"],
+.relation[data-effect="scoped"],
+.relation[data-effect="precedence"],
+.relation[data-effect="dated"],
+.relation[data-effect="old_value"] {
+  border-left-color: var(--status-review-border);
+}
+
+.relationsRun {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 4px 0 12px;
+}
+
+.resultActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 12px -6px 0;
+  padding-top: 6px;
+  border-top: 1px solid var(--hairline);
+}
+
+.actionButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  background: transparent;
+  border: 0;
+  color: var(--text-2);
+  font-size: 13px;
+  padding: 0 8px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+.actionButton:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.actionButton:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.actionPrimary {
+  color: var(--text);
+}
+
+.unresolved {
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-l);
+  padding: 16px 16px 10px;
+}
+
+/* ---- after the findings: the memo and what the run was ---- */
+
+.memoRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0 0;
+}
+
+.memoButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    background var(--dur-fast) var(--ease);
+}
+
+.memoButton:hover:not(:disabled) {
+  border-color: var(--accent-line);
+  background: var(--accent-tint);
+}
+
+.memoButton:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.memoDone {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--status-pass-text);
+}
+
+/* The evidence pack's link, what it holds, and a refusal in place (shell/PackLink). */
+.packLink {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.packNote {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-3);
+}
+
+.packProblem {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--status-review-text);
+}
+
+.actionLink {
+  font-size: 13px;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--accent-line);
+}
+
+.actionLink:hover {
+  text-decoration-color: var(--accent);
+}
+
+.runMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 8px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--text-3);
+}
+
+/* Each fact wraps inside itself when the panel is narrower than it; nowrap cut "every quoted passage found in the
+   document text" off at 768 px (release review, 2026-10-08). */
+.runMeta span {
+  min-width: 0;
+}
+
+.runMeta code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-2);
+}
+
+.linkButton {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-line);
+  text-underline-offset: 4px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.errorLine {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--status-review-text);
+}
+
+/* Recovery has one stable reading hierarchy. A disconnected run never keeps a live spinner. */
+.recovery {
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid var(--status-review-border);
+  border-radius: var(--radius-m);
+  background: var(--status-review-bg);
+}
+
+.recovery h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.recovery p {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text-2);
+}
+
+.recovery .recoveryDetail {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+/* ---- the composer ---- */
+
+.composer {
+  border-radius: var(--radius-l);
+  background: var(--composer-bg);
+  border: 1px solid var(--border-strong);
+  transition:
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+/* The solid accent: the translucent line it replaced measured 2.4:1 against the panel, under WCAG 1.4.11's 3:1. */
+.composer:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(216, 180, 106, 0.1);
+}
+
+.assistantComposer {
+  margin: 0 16px 16px;
+  padding: 10px 10px 10px 14px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.composerNote {
+  margin: 0 18px 6px;
+  font: 400 12px/1.45 var(--font-sans);
+  color: var(--text-3);
+}
+
+.composerInput {
+  flex: 1;
+  width: 100%;
+  min-height: 24px;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--text);
+  font: 400 16px/1.55 var(--font-sans);
+  max-height: 160px;
+  overflow-y: auto;
+  resize: none;
+}
+
+/* One line, as the box is one row tall: wrapped at 375 px it showed half of each of two lines. */
+.composerInput::placeholder {
+  color: var(--text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sendButton {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--text);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex: none;
+  transition:
+    background var(--dur-fast) var(--ease),
+    opacity var(--dur-fast) var(--ease);
+}
+
+.sendButton:hover:not(:disabled) {
+  background: #fff;
+}
+
+.sendButton:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ---- run progress as system state ---- */
+
+.stageList {
+  padding: 4px 0;
+}
+
+.stages {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stageRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: 20px auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  min-height: 22px;
+  font-size: 13.5px;
+  color: var(--text);
+}
+
+.stageRow:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 9.5px;
+  top: 21px;
+  height: 13px;
+  width: 1px;
+  background: var(--border-strong);
+}
+
+.stageDone {
+  color: var(--text-2);
+}
+
+.stageIcon {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  color: var(--status-pass-text);
+}
+
+.stageDone .stageIcon {
+  background: var(--status-pass-bg);
+}
+
+.stageDetail {
+  font-size: 12px;
+  color: var(--text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stageClock {
+  justify-self: end;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--accent-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.stageNote {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-3);
+}
+
+/* The mark of work in progress: the only thing that moves on its own. */
+.shimmer {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-line);
+  animation: pulse 1.6s var(--ease) infinite;
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* ---- the evidence sheet: four layers on one rule, the one that set the status marked ---- */
+
+.drawer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  background: var(--glass-opaque);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-padding-top: 88px;
+  counter-reset: layer;
+  /* The drawer covers the assistant panel, whose width follows the window and the divider, not the window alone. */
+  container: drawer / inline-size;
+}
+
+/* A narrow drawer in a wide window (a 768 px tablet, or the divider dragged right) reads as the phone layout does: at
+   768 px the four-cell strip was clipped and the facts broke words mid-letter (release review, 2026-10-08). */
+/* Prefixed with .drawer: the base rules for these classes come later in this file and would win on order. */
+@container drawer (max-width: 440px) {
+  .drawer .drawerBody {
+    padding: 4px 16px 24px;
+  }
+
+  .drawer .drawerSection {
+    padding-left: 34px;
+  }
+
+  .drawer .layer::before {
+    left: 10px;
+  }
+
+  .drawer .layer h4::before {
+    left: -34px;
+  }
+
+  .drawer .strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .drawer .drawerFacts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .drawer .drawerFacts dd {
+    margin-bottom: 8px;
+  }
+}
+
+.drawerHead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px 14px 22px;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--glass-opaque);
+}
+
+.drawerTitle {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.drawerTitle strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.drawerTitle span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--text-2);
+}
+
+.iconButton {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-2);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+.iconButton:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.drawerBody {
+  padding: 18px 22px 28px;
+}
+
+/* ---- the trail in one line ---- */
+
+.strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  background: var(--border);
+}
+
+.stripCell {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  min-width: 0;
+  padding: 10px 11px 11px;
+  background: var(--bg-raised);
+}
+
+.stripCell::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--strip-tone);
+  opacity: 0.85;
+}
+
+.stripPass {
+  --strip-tone: var(--status-pass-text);
+}
+
+.stripReview {
+  --strip-tone: var(--status-review-text);
+}
+
+.stripMuted {
+  --strip-tone: var(--border-strong);
+}
+
+.stripDecisive {
+  background: linear-gradient(180deg, var(--accent-tint), transparent 80%), var(--bg-raised);
+}
+
+.stripWho {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.stripWhat {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--strip-tone);
+}
+
+.stripMuted .stripWhat {
+  color: var(--text-2);
+}
+
+.stripStruck {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--text-3);
+  opacity: 0.75;
+}
+
+.stripNote {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--text-3);
+  overflow-wrap: anywhere;
+}
+
+.drawerSection {
+  position: relative;
+  padding: 18px 0 18px 40px;
+}
+
+.drawerSection + .drawerSection {
+  border-top: 1px solid var(--hairline);
+}
+
+/* The rule the four layers hang on. */
+.layer::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border);
+}
+
+.layer:first-child::before {
+  top: 30px;
+}
+
+.layerLast::before {
+  bottom: auto;
+  height: 30px;
+}
+
+.layerHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+
+.drawerSection h4 {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.layer {
+  counter-increment: layer;
+}
+
+.layer h4::before {
+  content: counter(layer);
+  position: absolute;
+  left: -40px;
+  top: 50%;
+  width: 23px;
+  height: 23px;
+  margin-top: -11.5px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--glass-opaque);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text-3);
+}
+
+.layerSet h4::before {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.layerHuman h4::before {
+  border-color: var(--status-pass-border);
+  background: var(--status-pass-bg);
+  color: var(--status-pass-text);
+}
+
+.layerTag {
+  margin-left: auto;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--accent-tint);
+  border: 1px solid var(--accent-line);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent-soft);
+}
+
+.drawerRef {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--accent-line);
+}
+
+.drawerRef:hover {
+  text-decoration-color: var(--accent);
+}
+
+.drawerRefStatic {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+.drawerRefStatic a {
+  color: var(--accent-soft);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-line);
+  text-underline-offset: 3px;
+}
+
+.drawerRefStatic a:hover {
+  text-decoration-color: var(--accent);
+}
+
+/* A passage of the contract, set as the contract is set: on paper. */
+.drawerQuote {
+  margin: 10px 0 0;
+  padding: 12px 14px;
+  border-radius: 4px;
+  background: var(--doc-bg);
+  color: var(--doc-text);
+  box-shadow: inset 2px 0 0 var(--doc-mark-line);
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+/* Words a person wrote, the team's guidance: a quieter rule, the interface's own face. */
+.guidanceQuote {
+  margin: 8px 0 0;
+  padding: 2px 0 2px 12px;
+  border-left: 2px solid var(--border-strong);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+/* The model's own words: set apart, never presented as the contract's. */
+.modelWords {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--surface-3);
+  color: var(--text);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* A longer passage in the model's words: a block, not a run of highlighted lines. */
+.modelPassage {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.drawerFacts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 8px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.drawerFacts + .drawerFacts {
+  margin-top: 8px;
+}
+
+.drawerFacts div {
+  display: contents;
+}
+
+.drawerFacts dt {
+  color: var(--text-3);
+}
+
+.drawerFacts dd {
+  margin: 0;
+  min-width: 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.drawerSubhead {
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.drawerSpan + .drawerSpan {
+  margin-top: 16px;
+}
+
+.verifiedTag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+/* A quote found in the text is a fact, not a pass: the mark stays neutral beside any status. */
+.verifiedMark {
+  color: var(--text-2);
+}
+
+.proof {
+  margin-top: 14px;
+}
+
+.proveSection {
+  margin-top: 6px;
+}
+
+/* Its sections sit inside a drawer section already indented for the layer rule. */
+.proof .drawerSection {
+  padding-left: 0;
+}
+
+.proveLede {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-3);
+}
+
+.guidanceBlock {
+  margin: 0 0 14px;
+}
+
+/* ---- the gauge: the comparison code wrote, as one axis ---- */
+
+.gauge {
+  margin: 4px 0 16px;
+  padding: 22px 14px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-m);
+  background: var(--bg-sunken);
+}
+
+.gaugeAxis {
+  position: relative;
+  height: 44px;
+  margin: 0 28px;
+  border-top: 1px solid var(--border-strong);
+}
+
+.gaugeBand {
+  position: absolute;
+  top: -4px;
+  height: 7px;
+  background: var(--accent-tint);
+}
+
+.gaugeGap {
+  position: absolute;
+  top: -1px;
+  height: 1px;
+}
+
+.gaugeGapShort {
+  background: repeating-linear-gradient(90deg, var(--status-bad-text) 0 4px, transparent 4px 8px);
+}
+
+.gaugeGapMet {
+  background: var(--status-pass-text);
+}
+
+.gaugeBound,
+.gaugeDot {
+  position: absolute;
+  top: 0;
+  display: grid;
+  justify-items: center;
+  transform: translateX(-50%);
+  font-variant-numeric: tabular-nums;
+}
+
+.gaugeBound::before {
+  content: "";
+  width: 1px;
+  height: 12px;
+  margin-top: -6px;
+  background: var(--accent);
+}
+
+.gaugeDot::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  margin-top: -5.5px;
+  border-radius: 50%;
+  border: 2px solid var(--bg-sunken);
+}
+
+.gaugeDotShort::before {
+  background: var(--status-bad-text);
+}
+
+.gaugeDotMet::before {
+  background: var(--status-pass-text);
+}
+
+.gaugeBound b,
+.gaugeDot b {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.gaugeBound i,
+.gaugeDot i {
+  font-size: 10px;
+  font-style: normal;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.gaugeWords {
+  margin: 0;
+  padding-top: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.gaugeWordsShort {
+  color: var(--status-bad-text);
+}
+
+.gaugeWordsMet {
+  color: var(--status-pass-text);
+}
+
+.reviewerForm {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+
+.whyToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    background var(--dur-fast) var(--ease);
+}
+
+.whyToggle:hover {
+  border-color: var(--accent-line);
+  background: var(--accent-tint);
+}
+
+/* ---- withheld proposals: the model's words as written, struck through beside the verdict ---- */
+
+.withheldList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.withheldProposal {
+  padding: 12px 14px 6px;
+  border: 1px dashed var(--status-bad-border);
+  border-radius: var(--radius-m);
+}
+
+.withheldTopic {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.withheldProposalText {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-3);
+}
+
+.withheldSpan {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 8px;
+}
+
+.withheldQuote,
+.withheldQuoteKept {
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+/* Composes with .drawerQuote and .withheldQuote: the words stay legible, the strike says they were not found. */
+.quoteWithheld {
+  color: var(--text-3);
+  background: transparent;
+  box-shadow: inset 2px 0 0 var(--status-bad-border);
+  text-decoration: line-through;
+  text-decoration-color: var(--status-bad-text);
+  text-decoration-thickness: 1px;
+}
+
+/* ---- Why this answer: the run explained from its record, in the sheet and on the Runs record ---- */
+
+.why {
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.whyLede {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-3);
+}
+
+.whyTable {
+  width: 100%;
+  margin: 8px 0 0;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.whyTable th,
+.whyTable td {
+  padding: 6px 8px 6px 0;
+  border-bottom: 1px solid var(--hairline);
+  text-align: left;
+  vertical-align: top;
+}
+
+.whyTable th {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.whyMono {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+}
+
+/* The record type a block is read from, as the API names it. */
+.whyLabel {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 1px 7px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.whyQuote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--text);
+}
+
+.whyProblem {
+  margin: 6px 0 0;
+  padding: 6px 10px;
+  border-left: 2px solid var(--status-review-border);
+  color: var(--text-2);
+}
+
+/* ---- narrow windows: the questions and the evidence work; the paper needs room ---- */
+
+.narrowNote {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .workspace {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+
+  .popoverInput {
+    font-size: 16px;
+  }
+
+  .main {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .split {
+    display: block;
+    height: auto;
+    min-height: 0;
+  }
+
+  .split > .docPane,
+  .split > .divider {
+    display: none;
+  }
+
+  /* One pane at a time: the reader switches, and a jump to a passage switches to the contract (Workbench jumpTo). */
+  .split[data-pane="contract"] > .docPane {
+    display: block;
+    height: 100%;
+    padding: 12px 10px 48px;
+  }
+
+  .split[data-pane="contract"] > .assistantPane {
+    display: none;
+  }
+
+  .paper {
+    padding: 28px 18px 40px;
+    font-size: 16px;
+  }
+
+  .split .assistantPane {
+    height: 100%;
+    border-left: 0;
+  }
+
+  .narrowNote {
+    display: block;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--hairline);
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--text-3);
+  }
+
+  .paneSwitch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 3px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-sunken);
+  }
+
+  .paneSwitch button {
+    min-height: 40px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-2);
+    font: 600 14px/1 var(--font-sans);
+    cursor: pointer;
+  }
+
+  .paneSwitch button[aria-pressed="true"] {
+    background: var(--surface-3);
+    color: var(--text);
+  }
+
+  /* Touch: the controls a phone reader uses are at least 40 to 44 px, and the question box is 16 px so iOS does not zoom
+     into it on focus. */
+  .iconButton {
+    width: 44px;
+    height: 44px;
+  }
+
+  .railButton,
+  .railMark {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* A finding's actions and Send are the controls a phone reader taps most (adversarial QA, 2026-10-15: 30 and 32 px). */
+  .actionButton {
+    height: 44px;
+  }
+
+  .sendButton {
+    width: 44px;
+    height: 44px;
+  }
+
+  .composerInput {
+    font-size: 16px;
+  }
+
+  .assistantComposer {
+    margin-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  /* While the evidence sheet is open it is the reading surface, so it takes the whole width: the rail and the note about
+     the hidden contract text step aside, and closing the sheet brings them back. Layout only; no state. */
+  .workspace:has(.drawer) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .workspace:has(.drawer) .rail,
+  .main:has(.drawer) .narrowNote {
+    display: none;
+  }
+
+  .drawerBody {
+    padding: 4px 16px 24px;
+  }
+
+  .drawerSection {
+    padding-left: 34px;
+  }
+
+  .layer::before {
+    left: 10px;
+  }
+
+  .layer h4::before {
+    left: -34px;
+  }
+
+  .strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .drawerFacts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .drawerFacts dd {
+    margin-bottom: 8px;
+  }
+}
+
+/* ---- what was checked, by whom (assistant/FindingCard, lib/checks) ---- */
+
+.checks {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 12px;
+  row-gap: 5px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: var(--bg-sunken);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.checkRow {
+  display: contents;
+}
+
+.checkKey {
+  color: var(--text-3);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.checkText {
+  margin: 0;
+  color: var(--text-2);
+}
+
+.checkBy {
+  display: inline-block;
+  min-width: 52px;
+  margin-right: 8px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font: 600 10px/16px var(--font-mono);
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--text-3);
+  vertical-align: 1px;
+}
+
+/* Only what code established carries the accent; the model's reading is said plainly, never in a verified colour. */
+.checkRow[data-by="code"] .checkText {
+  color: var(--text);
+}
+
+.checkRow[data-by="code"] .checkBy,
+.valueNote .checkBy {
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+
+.checkRow[data-by="model"] .checkBy {
+  border-style: dashed;
+}
+
+.checkRow[data-by="person"] .checkText {
+  color: var(--text);
+}
+
+/* Stacked by the card's own width, not the window's: at 768 px the side pane is narrow while the window is not
+   (round 2: the ledger was squeezed into a 75 px column, 792 px tall). */
+.result {
+  container-type: inline-size;
+}
+
+@container (max-width: 460px) {
+  .checks {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2px;
+  }
+
+  .checkKey {
+    margin-top: 6px;
+  }
+}
+
+/* Expand ordinary controls for touch, but keep dense document-spine marks separate:
+   increasing their height would make neighbouring citations intercept one another. */
+@media (pointer: coarse) {
+  .iconButton,
+  .sendButton,
+  .railButton,
+  .railMark,
+  .actionButton,
+  .primaryButton,
+  .ghostButton,
+  .memoButton,
+  .drawerRef {
+    min-height: 44px;
+  }
+}

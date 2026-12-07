@@ -1,0 +1,1114 @@
+/* Documents, Findings and Runs: one ledger per screen. A kicker, a serif title, the figures that matter as numerals,
+   then rows on hairlines. Contract language is set in the serif; ids, hashes and counts in mono. */
+
+.pane {
+  height: 100vh;
+  height: 100dvh;
+  min-width: 0;
+  overflow-y: auto;
+  padding: clamp(24px, 4vw, 48px) clamp(16px, 4vw, 48px) 96px;
+  scrollbar-gutter: stable;
+}
+
+.inner {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.kickerId {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-2);
+}
+
+.factNote {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+
+.timingBarHead {
+  width: 55%;
+}
+
+.timingBarCell {
+  vertical-align: middle !important;
+}
+
+.timingBar {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+}
+
+.kicker::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+
+.title {
+  margin: 12px 0 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 3vw, 40px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.count {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--text-3);
+}
+
+.lede {
+  margin: 12px 0 0;
+  max-width: 68ch;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-2);
+}
+
+.notice {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--status-review-text);
+}
+
+.operatorNote {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-3);
+}
+
+.quiet {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-3);
+}
+
+.quiet code,
+.lede code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-3);
+  overflow-wrap: anywhere;
+}
+
+/* ---- figures: the numbers a screen is about, as numerals ---- */
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 1px;
+  margin: 26px 0 0;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  background: var(--hairline);
+}
+
+.figure {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 14px 16px 15px;
+  border: 0;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+button.figure {
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease);
+}
+
+/* .figures clips its corners, so the ring is drawn inside the cell. */
+button.figure:focus-visible {
+  outline-offset: -2px;
+}
+
+button.figure:hover {
+  background: var(--surface);
+}
+
+.figureActive {
+  background: var(--accent-tint);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+button.figureActive:hover {
+  background: var(--accent-tint);
+}
+
+.figureLabel {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.figureValue {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.figureZero {
+  color: var(--text-3);
+}
+
+.figureNote {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-3);
+}
+
+/* ---- how quoted passages were found: one bar, every method, the misses included ---- */
+
+.methods {
+  margin: 14px 0 0;
+  padding: 16px 16px 14px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-m);
+}
+
+.methodsHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+
+.methodsHead strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.methodBar {
+  display: flex;
+  gap: 2px;
+  height: 10px;
+  margin: 12px 0 12px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.methodBar span {
+  min-width: 3px;
+}
+
+.methodLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.methodLegend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.methodLegend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.methodLegend b {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+/* ---- rows the shape of what is coming, and a read that failed ---- */
+
+.skeleton {
+  pointer-events: none;
+}
+
+.skeletonRow {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 120px;
+  align-items: center;
+  gap: 16px;
+  padding: 19px 10px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.skeletonIndex,
+.skeletonBar,
+.skeletonSide {
+  display: block;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--surface-2);
+}
+
+.skeletonIndex {
+  width: 22px;
+}
+
+.skeletonMain {
+  display: grid;
+  gap: 9px;
+}
+
+.skeletonBarQuiet {
+  height: 8px;
+  background: var(--surface);
+}
+
+.skeletonSide {
+  height: 20px;
+  border-radius: 6px;
+  justify-self: end;
+  width: 90px;
+}
+
+.failed {
+  margin: 24px 0 0;
+  padding: 16px 18px;
+  border: 1px dashed var(--status-bad-border);
+  border-radius: var(--radius-m);
+}
+
+.failedHead {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.failedText {
+  margin: 6px 0 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+/* ---- the in-page index of a long screen ---- */
+
+.jump {
+  position: sticky;
+  top: -36px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 26px -8px 0;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--hairline);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.jump a {
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  color: var(--text-2);
+  text-decoration: none;
+  transition:
+    background var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+.jump a:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.anchor {
+  scroll-margin-top: 64px;
+}
+
+/* ---- lists ---- */
+
+.list {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+  counter-reset: row;
+}
+
+.group {
+  margin-top: 26px;
+}
+
+.groupTitle {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 10px 10px;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.groupTitle small {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--text-3);
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 16px;
+  width: 100%;
+  padding: 15px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.row:hover {
+  background: var(--surface);
+}
+
+.row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+
+.row:hover::before {
+  opacity: 1;
+}
+
+.indexed {
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+}
+
+.rowIndex {
+  padding-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-4);
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.row:hover .rowIndex {
+  color: var(--accent);
+}
+
+.rowMain {
+  min-width: 0;
+}
+
+.rowTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.rowTitleText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fileType {
+  flex: none;
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.rowText {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.rowMeta {
+  margin: 6px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  font-size: 12.5px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.rowMeta span + span::before {
+  content: "·";
+  margin: 0 8px;
+  color: var(--text-4);
+}
+
+.rowMeta span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.rowSide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-3);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.openHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-3);
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.row:hover .openHint {
+  color: var(--text);
+}
+
+.openNow {
+  color: var(--accent-soft);
+}
+
+.empty {
+  margin: 30px 0 0;
+  padding: 26px 10px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.empty p {
+  margin: 0 0 12px;
+}
+
+.emptyActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---- run record ---- */
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 13px;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.back:hover {
+  color: var(--text);
+}
+
+.recordHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.recordTitle {
+  margin: 12px 0 0;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 8px 18px;
+  margin: 20px 0 0;
+  font-size: 13px;
+}
+
+.facts div {
+  display: contents;
+}
+
+.facts dt {
+  color: var(--text-3);
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.section {
+  margin: 32px 0 0;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0 0 12px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.sectionNote {
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-3);
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 170px 90px minmax(0, 1fr);
+  gap: 12px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.tlStage {
+  color: var(--text);
+}
+
+.tlAt {
+  color: var(--text-3);
+}
+
+.tlDetail {
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.table th {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: top;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.table td:first-child {
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.finding {
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.findingHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.findingText {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.span {
+  margin: 12px 0 0;
+}
+
+.spanMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.spanMeta strong {
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.quote {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border-radius: 4px;
+  background: var(--doc-bg);
+  box-shadow: inset 2px 0 0 var(--doc-mark-line);
+  font-family: var(--font-serif);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--doc-text);
+}
+
+.raw {
+  margin: 0;
+  max-height: 380px;
+  overflow: auto;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--text-2);
+}
+
+/* ---- experiments before the product ---- */
+
+.experiments,
+.goldens {
+  margin-top: 64px;
+  padding-top: 30px;
+  border-top: 1px solid var(--border);
+}
+
+.experiments .title,
+.goldens .title {
+  font-size: 24px;
+}
+
+/* A second line inside a table cell: the reason behind a verdict, the point a golden tests. */
+.cellNote {
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-3);
+}
+
+/* A status chip that opens the record behind it. */
+.chipButton {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.expRow {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 6px 14px;
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.expCode {
+  padding-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-soft);
+}
+
+.expTitle {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.expFacts {
+  grid-column: 2 / span 2;
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 4px 14px;
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.expFacts div {
+  display: contents;
+}
+
+.expFacts dt {
+  color: var(--text-3);
+}
+
+.expFacts dd {
+  margin: 0;
+  color: var(--text-2);
+}
+
+@media (max-width: 720px) {
+  .pane {
+    padding: 24px 16px 80px;
+  }
+
+  .title {
+    font-size: 25px;
+  }
+
+  /* Four figures in two rows of two, not three and one left alone. */
+  .figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .indexed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .indexed .rowIndex {
+    display: none;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rowSide {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .facts {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .facts dt {
+    margin-top: 8px;
+  }
+
+  .timeline li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+/* ---- findings as a table ---- */
+
+.tableHead,
+.findingRow {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr) minmax(96px, 0.7fr) auto;
+  column-gap: 16px;
+}
+
+.tableHead {
+  display: grid;
+  margin: 28px 0 0;
+  padding: 0 10px 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.findingRow {
+  align-items: start;
+}
+
+.cellText {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.titleRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cellEvidence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+
+.tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-size: 12px;
+  color: var(--text-2);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  /* a long section label is cut, never laid under the status beside it; the full label is the tag's title */
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tagSearched {
+  border-style: dashed;
+  color: var(--text-3);
+}
+
+@media (max-width: 720px) {
+  .skeletonRow {
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .skeletonSide {
+    display: none;
+  }
+
+  .tableHead {
+    display: none;
+  }
+
+  .findingRow {
+    grid-template-columns: 1fr;
+    row-gap: 8px;
+  }
+
+  .findingRow .rowSide {
+    align-items: flex-start;
+  }
+}
+
+/* ---- a person's decision on a finding, beneath its row ---- */
+
+.findingItem {
+  border-bottom: 1px solid var(--border);
+}
+
+.findingItem .row {
+  border-bottom: 0;
+}
+
+.concerns {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin: 0 10px 10px;
+  padding: 8px 10px;
+  border-left: 2px solid var(--status-review-text);
+  background: color-mix(in srgb, var(--status-review-text) 7%, transparent);
+  border-radius: 2px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.concerns ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 2px;
+}
+
+.concernsLabel {
+  flex: none;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--status-review-text);
+}
+
+.reviewBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px 12px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+/* A failed action stays beside the record that was acted on, even deep in a long ledger. */
+.rowError {
+  margin: 0 10px 12px;
+  padding: 10px 12px;
+  border-left: 2px solid var(--status-review-text);
+  background: var(--status-review-bg);
+  color: var(--status-review-text);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.reviewButton {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  font-size: 12px;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.reviewButton:hover {
+  border-color: var(--accent-line);
+  color: var(--text);
+}
+
+.reviewButton:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.reviewForm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.reviewInput {
+  min-width: 180px;
+  min-height: 36px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 12px;
+  color: var(--text);
+}
+
+/* What the run concluded, the one fact in its row a reader is looking for. */
+.rowOutcome {
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+/* On a phone the decision controls are touch targets, and inputs under 16 px make iOS zoom in (as the workspace does). */
+@media (max-width: 720px) {
+  .reviewButton,
+  .reviewInput {
+    min-height: 44px;
+  }
+
+  .reviewInput {
+    font-size: 16px;
+  }
+}

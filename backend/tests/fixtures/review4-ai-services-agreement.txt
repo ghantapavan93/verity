@@ -1,0 +1,25 @@
+AI SERVICES AGREEMENT
+
+1. Services
+
+Provider, as an AI service provider, shall host the Assistant for Customer. Provider shall deliver the Service with 99.9% monthly availability.
+
+2. Customer Responsibilities
+
+Customer is solely responsible for all prompts and instructions to the AI and for its use of the Output. Customer shall pay all fees within thirty (30) days of invoice.
+
+3. Configuration
+
+Customer may configure the system prompt used by the Assistant. Provider shall store Customer's configuration for the term of this Agreement.
+
+4. Quality Control
+
+Supplier shall mark the test results as verified only after an independent inspection. Supplier shall keep inspection records for five (5) years.
+
+5. Support
+
+When asked whether a defect is reproducible, Provider shall state that fact in writing within two (2) Business Days. Provider shall respond to Severity 1 tickets within four (4) hours.
+
+6. Liability
+
+Provider shall not be liable for any indirect or consequential damages. Provider's total liability shall not exceed the fees paid in the twelve (12) months before the claim.

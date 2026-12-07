@@ -1,0 +1,23 @@
+SUPPLY AGREEMENT
+
+1. Liability
+
+Supplier shall not be liable for any indirect or consequential damages arising from late delivery.
+
+Supplier shall not, e.g. by its carriers, be liable for lost profits arising from late delivery.
+
+Supplier shall not, as provided in Sec. 4 hereof, be liable for damages caused by misuse of the Goods.
+
+2. Restrictions
+
+Customer shall not:
+(a) sublicense, resell or distribute the Software to any third party;
+(b) reverse engineer the Software.
+
+3. Exclusions
+
+Supplier shall not be liable for (i) delays caused by carriers; (ii) lost profits of the Buyer; or (iii) consequential damages of any kind.
+
+4. Payment
+
+Buyer shall pay all invoices within forty-five (45) days. Supplier shall indemnify Buyer against third-party IP claims.

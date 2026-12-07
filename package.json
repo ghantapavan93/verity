@@ -1,0 +1,39 @@
+{
+  "name": "verity",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint --max-warnings=0",
+    "typecheck": "tsc --noEmit",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\"",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "test:sessions": "playwright test --config playwright.sessions.config.ts",
+    "api:types": "openapi-typescript openapi.json -o src/lib/api.schema.ts"
+  },
+  "dependencies": {
+    "framer-motion": "^13.4.4",
+    "next": "16.5.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.13.0",
+    "@playwright/test": "1.63.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.5.0",
+    "jsdom": "^29.1.1",
+    "openapi-typescript": "^7.13.0",
+    "prettier": "3.9.9",
+    "typescript": "^5",
+    "vitest": "^3.2.7"
+  }
+}

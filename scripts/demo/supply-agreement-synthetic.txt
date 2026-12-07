@@ -1,0 +1,45 @@
+MASTER SUPPLY AGREEMENT
+
+Synthetic sample: the parties, terms and figures below are fictional, written for the Verity demo.
+
+This Master Supply Agreement (the "Agreement") is made on 3 March 2026 between Alder Precision Parts Ltd. ("Supplier") and Kestrel Robotics Inc. ("Buyer").
+
+1. Definitions
+
+"Products" means the machined actuator housings listed in Schedule A. "Purchase Order" means a written order for Products issued by Buyer under this Agreement. "Initial Term" means the period of two (2) years beginning on the date of this Agreement.
+
+2. Orders and Delivery
+
+Supplier shall deliver each Purchase Order within thirty (30) days of its acceptance. Supplier shall notify Buyer in writing within two (2) business days of learning that a delivery will be late, with a revised delivery date.
+
+3. Price and Payment
+
+The price of each Product is set out in Schedule A and is fixed for the Initial Term. Buyer shall pay each undisputed invoice within forty-five (45) days of receipt. Buyer may withhold payment of any amount it disputes in good faith, provided it notifies Supplier of the dispute within ten (10) days of receipt of the invoice.
+
+4. Late Delivery
+
+If a delivery is more than ten (10) days late, Buyer may cancel the affected Purchase Order without charge. Supplier shall pay Buyer service credits of one percent (1%) of the price of the late Products for each full week of delay, up to ten percent (10%) of that price. These service credits are Buyer's sole monetary remedy for late delivery.
+
+5. Quality and Warranty
+
+Supplier warrants that each Product will conform to its specification in Schedule A for twelve (12) months after delivery. Supplier shall repair or replace a nonconforming Product within fifteen (15) days of Buyer's notice.
+
+6. Limitation of Liability
+
+Supplier shall not be liable for any indirect or consequential damages arising from late delivery. Each party's total liability under this Agreement shall not exceed the amounts paid or payable by Buyer in the twelve (12) months before the claim, except for liability arising from a party's breach of Section 8 (Confidentiality).
+
+7. Indemnification
+
+Supplier shall indemnify Buyer against third-party claims that a Product infringes a patent, copyright or trade secret, unless the claim arises from a design supplied by Buyer.
+
+8. Confidentiality
+
+Each party shall keep the other party's confidential information confidential and use it only to perform this Agreement, for the term of this Agreement and three (3) years after it ends.
+
+9. Term and Termination
+
+This Agreement continues for the Initial Term and then renews for successive one (1) year periods unless either party gives ninety (90) days' written notice of non-renewal. Buyer may not terminate this Agreement for convenience during the Initial Term. After the Initial Term, either party may terminate this Agreement for convenience on sixty (60) days' written notice. Either party may terminate this Agreement immediately if the other party commits a material breach that remains uncured thirty (30) days after written notice.
+
+10. Governing Law
+
+This Agreement is governed by the laws of the State of Delaware.

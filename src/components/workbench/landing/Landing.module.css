@@ -1,0 +1,1214 @@
+/* The first screen and the door before it. An editorial page: a kicker, one serif sentence, the drop zone, and
+   beside it a finished review a stranger can open in one click. Tokens from globals.css. */
+
+.page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px clamp(16px, 4vw, 40px);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.home {
+  padding: 4px 8px;
+  margin: -4px -8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.home:hover {
+  background: var(--surface-2);
+}
+
+.preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.previewDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--status-pass-text);
+  box-shadow: 0 0 0 3px rgba(126, 186, 150, 0.14);
+}
+
+.body {
+  width: min(1140px, 100%);
+  margin: 0 auto;
+  padding: clamp(32px, 7vh, 88px) clamp(16px, 4vw, 40px) 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.dimmed .lead,
+.dimmed .aside,
+.dimmed .after {
+  opacity: 0.3;
+}
+
+/* ---- the left column: what this is, and where a contract goes ---- */
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 22px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.kickerRule {
+  width: 36px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  transform-origin: left;
+}
+
+.title {
+  margin: 0;
+  max-width: 19ch;
+  font-family: var(--font-serif);
+  font-size: clamp(36px, 4.6vw, 60px);
+  font-weight: 500;
+  line-height: 1.08;
+  text-wrap: balance;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  font-optical-sizing: auto;
+}
+
+.titleQuiet {
+  color: var(--text-3);
+}
+
+.breakLine {
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+
+.breakLine a {
+  display: inline-block;
+  padding: 4px 0;
+  color: var(--accent-soft);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-line);
+  text-underline-offset: 4px;
+}
+
+.breakLine a::after {
+  content: " →" / "";
+}
+
+.breakLine a:hover {
+  text-decoration-color: var(--accent);
+}
+
+.lead {
+  margin: 22px 0 0;
+  max-width: 54ch;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--text-2);
+  transition: opacity var(--dur) var(--ease);
+}
+
+.drop {
+  position: relative;
+  margin-top: 34px;
+  border-radius: var(--radius-l);
+  border: 1px solid var(--border-strong);
+  background: var(--composer-bg);
+  padding: 16px 18px 16px;
+  transition:
+    border-color var(--dur) var(--ease),
+    background var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.dropActive,
+.drop:focus-within {
+  border-style: solid;
+  border-color: var(--accent);
+  box-shadow: var(--halo-active);
+}
+
+.dropActive {
+  background: var(--accent-tint);
+}
+
+.dropInput {
+  display: block;
+  width: 100%;
+  margin: 0 0 14px;
+  padding: 4px 2px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--text);
+  font: 400 16px/1.5 var(--font-sans);
+  resize: none;
+  max-height: 160px;
+  overflow-y: auto;
+  outline: none;
+}
+
+.dropInput::placeholder {
+  color: var(--text-3);
+}
+
+.dropRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.dropIcon {
+  flex: none;
+  width: 42px;
+  height: 50px;
+  border-radius: 5px;
+  background: var(--doc-bg);
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  padding: 0 9px;
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.8);
+}
+
+.dropIcon span {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: #b9b2a4;
+}
+
+.dropIcon span:nth-child(3) {
+  height: 3px;
+  background: #c0943a;
+}
+
+.dropIcon span:last-child {
+  width: 60%;
+}
+
+.dropText {
+  min-width: 0;
+  flex: 1;
+}
+
+.dropTitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.dropHint {
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-3);
+}
+
+/* The access gate's action (AccessGate). */
+.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform var(--dur-fast) var(--ease),
+    background var(--dur-fast) var(--ease);
+}
+
+.primary:hover {
+  background: #fff;
+}
+
+.primary:active {
+  transform: translateY(1px);
+}
+
+.primary:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* Upload, beside the drop target: the second action on the screen, so outlined, not filled. */
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    background var(--dur-fast) var(--ease);
+}
+
+.secondary:hover {
+  border-color: var(--accent-line);
+  background: var(--surface-3);
+}
+
+.secondary:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* The first visit's one primary action: the amended sample, the product's strongest real case. */
+.challenge {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  max-width: 552px;
+  margin-top: 26px;
+  padding: 16px 18px;
+  border: 1px solid var(--accent-line);
+  border-left-width: 3px;
+  border-radius: 10px;
+  background: var(--accent-tint);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    background var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+
+.challenge:hover {
+  border-color: var(--accent);
+  background: rgba(216, 180, 106, 0.15);
+}
+
+.challenge:active {
+  transform: translateY(1px);
+}
+
+.challenge:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.challengeTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--accent-soft);
+}
+
+.challengeText {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.processing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 144px;
+  flex-wrap: wrap;
+}
+
+.fileName {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.fileName span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stateLine {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.releaseHint {
+  min-height: 144px;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--accent-soft);
+}
+
+.after {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--text-3);
+  transition: opacity var(--dur) var(--ease);
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-line);
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: text-decoration-color var(--dur-fast) var(--ease);
+}
+
+.link:hover {
+  text-decoration-color: var(--accent);
+}
+
+.link:disabled {
+  color: var(--text-3);
+  text-decoration-color: transparent;
+  cursor: not-allowed;
+}
+
+/* A link that could not be opened: read first, above the headline. */
+.linkError {
+  margin: 0 0 20px;
+  padding: 10px 14px;
+  border: 1px solid var(--status-review-border);
+  border-radius: 10px;
+  background: var(--status-review-bg);
+  color: var(--status-review-text);
+  font-size: 14px;
+  line-height: 1.5;
+  max-width: 60ch;
+}
+
+.error {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--status-review-text);
+}
+
+/* ---- recent documents: a short ledger ---- */
+
+.ledger {
+  margin-top: 40px;
+}
+
+.ledgerHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.ledgerHead .link {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-2);
+}
+
+.ledgerRow {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 0;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  background: none;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.ledgerIndex {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-4);
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.ledgerName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13.5px;
+}
+
+.ledgerMeta {
+  font-size: 12px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ledgerRow:hover .ledgerIndex {
+  color: var(--accent);
+}
+
+.ledgerRow:hover .ledgerName {
+  color: #fff;
+}
+
+/* ---- the right column: a finished review, and how a status is set ---- */
+
+.aside {
+  display: grid;
+  gap: 18px;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.receipt {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--bg-raised);
+  overflow: hidden;
+  transition:
+    border-color var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.receipt:hover,
+.receipt:focus-within {
+  border-color: var(--border-strong);
+}
+
+.receipt:hover .receiptOpen {
+  color: var(--accent-soft);
+}
+
+.receipt:hover .receiptOpen svg {
+  transform: translateX(3px);
+}
+
+.receiptHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.receiptId {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-3);
+}
+
+.receiptBody {
+  padding: 18px 18px 16px;
+}
+
+.receiptQuestion {
+  display: block;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.receiptFacts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 18px 0 0;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  background: var(--hairline);
+}
+
+.receiptFacts div {
+  padding: 10px 12px;
+  background: var(--bg-raised);
+}
+
+.receiptFacts div:first-child {
+  grid-column: 1 / -1;
+}
+
+.receiptFacts dt {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.receiptFacts dd {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.receiptDecision {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: var(--radius-m);
+  background: var(--bg-sunken);
+  border: 1px solid var(--hairline);
+}
+
+.receiptDecisionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.receiptTopic {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.receiptReason {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 10px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.receiptWho {
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.9;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+}
+
+.receiptFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--hairline);
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+
+.receiptOpen {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+/* The whole card answers the click; the button stays the one control a keyboard reaches. */
+.receiptOpen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.receiptOpen:focus-visible {
+  outline: none;
+}
+
+.receipt:has(.receiptOpen:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.receiptOpen svg {
+  transition: transform var(--dur) var(--ease);
+}
+
+.layers {
+  margin: 0;
+  padding: 18px 18px 0;
+  list-style: none;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-l);
+}
+
+.layersHead {
+  margin: 0 0 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+/* A chain of four stations: who acts is the node, so the eye reads model, code, code, person before any words. */
+.layer {
+  --who-line: var(--border-strong);
+  --who-text: var(--text-3);
+  --who-bg: var(--bg);
+  position: relative;
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 14px;
+  padding-bottom: 16px;
+}
+
+.layer[data-who="code"] {
+  --who-line: var(--accent-line);
+  --who-text: var(--accent-soft);
+  --who-bg: var(--accent-tint);
+}
+
+.layer[data-who="person"] {
+  --who-line: var(--status-pass-border);
+  --who-text: var(--status-pass-text);
+  --who-bg: var(--status-pass-bg);
+}
+
+.layer:has(+ .layer)::before {
+  content: "";
+  position: absolute;
+  left: 30px;
+  top: 24px;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(var(--who-line), var(--border));
+}
+
+.layerWho {
+  position: relative;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--who-line);
+  border-radius: 999px;
+  background: var(--who-bg);
+  color: var(--who-text);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.layerName {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--text);
+}
+
+.layerText {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-3);
+}
+
+.layersFoot {
+  margin: 2px -18px 0;
+  padding: 12px 18px 12px;
+  border-top: 1px solid var(--hairline);
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 16px clamp(16px, 4vw, 40px) 20px;
+  border-top: 1px solid var(--hairline);
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.footer code {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+
+/* ---- below the fold: the record as a pipeline, one run told in four steps, what it refuses to do ---- */
+
+.below {
+  width: min(1140px, 100%);
+  margin: 0 auto;
+  padding: 8px clamp(16px, 4vw, 40px) 40px;
+}
+
+.story {
+  padding: clamp(40px, 7vh, 80px) 0 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.story + .story {
+  margin-top: clamp(40px, 7vh, 80px);
+}
+
+.storyTitle {
+  margin: 0;
+  max-width: 26ch;
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.storyLead {
+  margin: 14px 0 0;
+  max-width: 60ch;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0;
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.node {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 22px 16px 20px 0;
+  border-top: 1px solid var(--border);
+}
+
+.nodeLink {
+  position: absolute;
+  top: -1px;
+  left: -16px;
+  width: 16px;
+  height: 1px;
+  background: var(--accent);
+  transform-origin: left;
+}
+
+.nodeIcon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  color: var(--text-2);
+  background: var(--bg-raised);
+}
+
+.nodeAccent .nodeIcon {
+  border-color: var(--accent-line);
+  color: var(--accent-soft);
+  background: var(--accent-tint);
+}
+
+.nodeBad .nodeIcon {
+  border-color: var(--status-bad-border);
+  color: var(--status-bad-text);
+  background: var(--status-bad-bg);
+}
+
+.nodePass .nodeIcon {
+  border-color: var(--status-pass-border);
+  color: var(--status-pass-text);
+  background: var(--status-pass-bg);
+}
+
+.nodeValue {
+  display: flex;
+  align-items: baseline;
+  min-height: 34px;
+  font-family: var(--font-mono);
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.nodeValue > span {
+  display: block;
+  line-height: 1;
+}
+
+.nodeWaiting {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--text-3);
+}
+
+.nodeLabel {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.nodeNote {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-3);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  background: var(--hairline);
+}
+
+.step {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  align-content: start;
+  gap: 10px;
+  padding: 22px 20px 20px;
+  background: var(--bg);
+}
+
+.stepIndex {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-style: italic;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.stepTitle {
+  margin: 4px 0 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.stepText {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.stepLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-line);
+  text-underline-offset: 4px;
+}
+
+.stepLink:hover {
+  text-decoration-color: var(--accent);
+}
+
+.stepLink svg {
+  transition: transform var(--dur) var(--ease);
+}
+
+.stepLink:hover svg {
+  transform: translateX(3px);
+}
+
+.refusals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 40px;
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.refusal {
+  padding: 18px 0 18px 20px;
+  border-left: 2px solid var(--accent-line);
+}
+
+.refusalHead {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.refusalText {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+/* ---- the door ---- */
+
+.gate {
+  width: min(560px, 100%);
+  margin: 0 auto;
+  padding: clamp(40px, 12vh, 140px) clamp(16px, 4vw, 40px) 48px;
+}
+
+.gate .title {
+  max-width: none;
+  font-size: clamp(32px, 4vw, 44px);
+}
+
+.gateForm {
+  display: grid;
+  gap: 8px;
+  margin-top: 30px;
+}
+
+.gateLabel {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-2);
+}
+
+.gateInput {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: 13px var(--font-mono);
+  outline: none;
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
+}
+
+.gateInput:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(216, 180, 106, 0.08);
+}
+
+.gateInput::placeholder {
+  font-family: var(--font-sans);
+  color: var(--text-3);
+}
+
+.gateForm .primary {
+  justify-self: start;
+  margin-top: 8px;
+}
+
+.gateNote {
+  margin: 28px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-3);
+}
+
+@media (max-width: 900px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pipeline {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .node:nth-child(4) .nodeLink {
+    display: none;
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .refusals {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .dropRow {
+    flex-wrap: wrap;
+  }
+
+  /* The upload button takes its own line, so the drop text keeps the width to read. */
+  .dropRow .secondary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .receiptFacts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .receiptReason {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .ledgerMeta {
+    display: none;
+  }
+
+  .pipeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .node:nth-child(odd) .nodeLink {
+    display: none;
+  }
+
+  .node:nth-child(4) .nodeLink {
+    display: block;
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ledgerRow {
+    grid-template-columns: 28px minmax(0, 1fr);
+  }
+}
+
+/* ---- the ways out, beside the door badge ---- */
+
+.topRight {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.topLinks {
+  display: inline-flex;
+  gap: 16px;
+}
+
+.topLink {
+  font-size: 13px;
+  color: var(--text-2);
+  text-decoration: none;
+  padding: 4px 0;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.topLink:hover {
+  color: var(--text);
+}
+
+@media (max-width: 420px) {
+  .topRight {
+    gap: 12px;
+  }
+
+  .topRight .preview {
+    display: none;
+  }
+}
+
+/* The first paint while the session is asked for: one quiet line under the header, nothing that moves. */
+.opening {
+  margin: clamp(48px, 14vh, 160px) auto 0;
+  width: min(560px, 100%);
+  padding: 0 clamp(16px, 4vw, 40px);
+  font-size: 13px;
+  color: var(--text-3);
+}

@@ -1,0 +1,24 @@
+# Ingress for the named Cloudflare Tunnel that publishes the workbench (deploy/README.md).
+#
+# A template: ${VERITY_HOSTNAME} is the public hostname. deploy/up.ps1 writes a copy with it filled in under
+# backend/data/logs/deploy and runs the tunnel ($env:VERITY_TUNNEL, default "verity") with that copy:
+#
+#   cloudflared tunnel --config backend/data/logs/deploy/cloudflared.yml run <tunnel>
+#
+# A tunnel installed as a Windows service reads its own config file; fill this template in there by hand
+# (deploy/README.md, "Names").
+#
+# One public hostname. Requests under /api go to the FastAPI process, everything else to the Next
+# production server; rules are matched in order. One hostname, not two, because Cloudflare Access
+# can sit in front: the browser's calls to the API are then same-origin and carry the Access session,
+# where a second API hostname would answer a fetch or an EventSource with a redirect to the login
+# page that the browser cannot follow. No inbound port is opened; the tunnel connects outward.
+# Credentials are not here: `cloudflared tunnel run <tunnel>` finds them under ~/.cloudflared.
+
+ingress:
+  - hostname: ${VERITY_HOSTNAME}
+    path: ^/api(/.*)?$
+    service: http://127.0.0.1:8000
+  - hostname: ${VERITY_HOSTNAME}
+    service: http://127.0.0.1:3900
+  - service: http_status:404

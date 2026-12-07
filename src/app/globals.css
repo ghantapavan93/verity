@@ -1,0 +1,206 @@
+/* The visual system. A warm graphite shell, the contract on paper, one brass accent for what a person should look
+   at, and four status tones that always travel with a word. Components never name a colour; they use these tokens.
+
+   Type: Inter for the interface, Source Serif for the contract and for headings that speak about it, JetBrains Mono
+   for anything a person might copy (run ids, hashes, offsets) and for counts.
+   Motion: one curve. Entrances 220 to 320 ms, exits faster, nothing loops except the mark of work in progress. */
+
+:root {
+  color-scheme: dark;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Ground: three steps of warm ink, the desk the contract's paper lies on. Elevation is a step and a hairline, rarely
+     a shadow. Neutrals lean warm (red over blue) so the ivory paper and the brass read as one family, not as a cold
+     terminal with a page pasted in. */
+  --bg: #13110e;
+  --bg-raised: #1b1814;
+  --bg-sunken: #0d0b09;
+  --bg-glow: rgba(214, 180, 106, 0.045);
+  --surface: rgba(255, 244, 228, 0.03);
+  --surface-2: rgba(255, 244, 228, 0.058);
+  --surface-3: rgba(255, 244, 228, 0.085);
+  --glass: rgba(27, 24, 20, 0.96);
+  --glass-opaque: #1b1814;
+  --glass-blur: 16px;
+  --border: rgba(255, 240, 220, 0.08);
+  --border-strong: rgba(255, 240, 220, 0.15);
+  --hairline: rgba(255, 240, 220, 0.065);
+
+  --text: #f2ede3;
+  --text-2: #b8b0a2;
+  /* text-3 is the quietest colour words may use (6.3:1 on --bg, 5.9:1 on --bg-raised); text-4 is for marks that carry
+     no words. */
+  --text-3: #9d9485;
+  --text-4: #6b6357;
+
+  /* The one accent: brass. Focus, the marked passage, the layer where a status was set, primary actions. */
+  --accent: #d8b46a;
+  --accent-soft: #ead09a;
+  --accent-tint: rgba(216, 180, 106, 0.1);
+  --accent-line: rgba(216, 180, 106, 0.38);
+  /* Older names, kept so every component reads the same accent. */
+  --accent-1: var(--accent);
+  --accent-2: var(--accent-soft);
+  --spectral: var(--accent);
+
+  /* The contract on paper. */
+  --doc-bg: #f6f2e9;
+  --doc-edge: #e7e0d1;
+  --doc-text: #1d1b17;
+  --doc-text-2: #6d675c;
+  --doc-shadow: 0 1px 0 rgba(255, 255, 255, 0.04), 0 30px 60px -30px rgba(0, 0, 0, 0.7);
+  --doc-lit: rgba(184, 140, 52, 0.07);
+  --doc-lit-line: #b88c34;
+  --doc-mark: rgba(216, 172, 82, 0.3);
+  --doc-mark-line: #b0852c;
+  /* A link or a footnote mark on paper: the memo's link brass, 5.7:1 on --doc-bg, where --accent is 1.8:1 (review F-43). */
+  --doc-link: #7a5a1c;
+
+  --assistant-bg: var(--bg-raised);
+  --assistant-border: var(--border);
+  --composer-bg: rgba(255, 244, 228, 0.04);
+  --halo: 0 0 0 1px var(--border);
+  --halo-active: 0 0 0 1px var(--accent-line), 0 0 0 5px rgba(216, 180, 106, 0.08);
+  --chip-bg: rgba(255, 244, 228, 0.05);
+  --rail-bg: var(--bg-sunken);
+
+  /* Status tones. Each is a fill, a word colour and a border; the word always says what the tone means. */
+  --status-review-bg: rgba(232, 164, 72, 0.12);
+  --status-review-text: #f0bf78;
+  --status-review-border: rgba(232, 164, 72, 0.34);
+  --status-pass-bg: rgba(126, 186, 150, 0.12);
+  --status-pass-text: #a6d6b8;
+  --status-pass-border: rgba(126, 186, 150, 0.34);
+  --status-muted-bg: rgba(255, 244, 228, 0.05);
+  --status-muted-text: #aaa79f;
+  --status-muted-border: rgba(255, 240, 220, 0.15);
+  --status-bad-bg: rgba(229, 122, 112, 0.12);
+  --status-bad-text: #eea198;
+  --status-bad-border: rgba(229, 122, 112, 0.34);
+
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 14px;
+  --dur-fast: 140ms;
+  --dur: 220ms;
+  --dur-slow: 320ms;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  /* Text the record supplies (a file name, a quote, the model's words) can be one unbroken token: it wraps inside its box
+     instead of setting the box's width (stress test, 2026-10-30). */
+  overflow-wrap: anywhere;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-feature-settings:
+    "cv11" 1,
+    "ss01" 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* Shared reading and interaction finish, without changing the product's palette. */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+button,
+a,
+summary {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+textarea,
+input {
+  font-family: inherit;
+}
+
+/* A scrolled citation or keyboard stop clears sticky headers. */
+[id] {
+  scroll-margin-top: 96px;
+}
+
+@media (pointer: coarse) {
+  summary {
+    min-height: 44px;
+  }
+}
+
+::selection {
+  background: rgba(216, 180, 106, 0.32);
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Hidden until a keyboard reaches it: the first stop on every page. */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 8px 12px;
+  border-radius: var(--radius-s);
+  background: var(--text);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* The main region takes focus from the skip link; it is a landing place, not a control, so it draws no ring. */
+#main:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
