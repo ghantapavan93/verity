@@ -1,5 +1,7 @@
 # Verity
 
+[![checks](https://github.com/ghantapavan93/verity/actions/workflows/checks.yml/badge.svg)](https://github.com/ghantapavan93/verity/actions/workflows/checks.yml)
+
 **A contract AI can quote the right passage and still reach the wrong conclusion. Verity shows which part of an answer
 code has checked against the contract, and which part is still only the model's reading.**
 
