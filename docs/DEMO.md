@@ -21,6 +21,8 @@ answer.
   | `package-lock.json` | `f953da8ff4fd` |
   | `next.config.ts` | `9531563266fc` |
 
+  The published `package-lock.json` is `93b6c8c3c512`: it adds one entry, `@emnapi/core`, that npm 10 on the Linux CI requires and the npm 11 that wrote the lock had left out. No package version changed.
+
 - **File:** `verity-demo.mp4`, H.264, 1920×1080, 30 fps, 70 s, no audio. Hosted as a release asset (tag `demo-v1`),
   not in the repository.
 - **Contract:** `scripts/demo/supply-agreement-synthetic.txt`, a synthetic supply agreement with fictional parties,

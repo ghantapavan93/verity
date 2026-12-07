@@ -92,10 +92,12 @@ Measured on 2026-12-07 (Windows 11, Python 3.13.2, Node 22.14) on code identical
 | `package-lock.json` | `f953da8ff4fd` |
 | `next.config.ts` | `9531563266fc` |
 
+The published `package-lock.json` is `93b6c8c3c512`: it adds one entry, `@emnapi/core`, that npm 10 on the Linux CI requires and the npm 11 that wrote the lock had left out. No package version changed.
+
 
 | Check | Result |
 |---|---|
-| Backend tests (`pytest -q`) | 3,809 pass, 1 skipped (23 min) |
+| Backend tests (`pytest -q`) | 3,810 pass, 1 skipped (23 min) |
 | `ruff check`, `ruff format --check`, `mypy` (strict, app, scripts and tests), `lint-imports` | clean; 3 import contracts kept |
 | Interface unit tests (`vitest`), `tsc --noEmit`, `eslint` | 420 of 420 pass; clean; clean |
 | Browser flows (`npm run e2e`, recorded model answers replayed) | 49 browser flows, 49 pass on the production build (about 3 min) |
