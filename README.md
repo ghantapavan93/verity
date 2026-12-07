@@ -3,9 +3,9 @@
 **A contract AI can quote the right passage and still reach the wrong conclusion. Verity shows which part of an answer
 code has checked against the contract, and which part is still only the model's reading.**
 
-[![Demo video: a live answer whose quote code verifies, then a scripted answer that quotes "Supplier shall not be liable" and claims the opposite, which code flags for review and a person dismisses](docs/media/demo-thumbnail.png)](https://github.com/ghantapavan93/verity/releases/download/demo-v1/verity-demo.mp4)
+[![Demo video: a live answer whose quote code verifies, then a scripted answer that quotes "Supplier shall not be liable" and claims the opposite, which code flags for review and a person dismisses](docs/media/demo-thumbnail.png)](https://pavankalyan-eta.vercel.app/demos/verity-demo.mp4)
 
-Demo video (70 s, MP4): <https://github.com/ghantapavan93/verity/releases/download/demo-v1/verity-demo.mp4>.
+Demo video (70 s): [play it in the browser](https://pavankalyan-eta.vercel.app/demos/verity-demo.mp4), or [download the MP4](https://github.com/ghantapavan93/verity/releases/download/demo-v1/verity-demo.mp4) from the release.
 One answer in it is live (qwen3:8b on a laptop, wait shortened and labelled); one is scripted from the red-team tests
 and labelled so. [docs/DEMO.md](docs/DEMO.md) maps each step to the code, tests and API behind it.
 
