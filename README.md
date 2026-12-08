@@ -145,6 +145,8 @@ What each check covers, and the store-wide figures this README leaves out, are i
 | [docs/RED-TEAM.md](docs/RED-TEAM.md), [docs/CASEBOOK.md](docs/CASEBOOK.md) | failures found, traced and fixed, each held by a test |
 | [docs/GOLDENS.md](docs/GOLDENS.md), [docs/STATUS.md](docs/STATUS.md) | evaluation: the golden set, its judge and rule, every measured claim |
 | [docs/SYSTEM_MAP.md](docs/SYSTEM_MAP.md) | architecture: every module and how a question moves through them |
+| [docs/ROUTING.md](docs/ROUTING.md) | model selection: qwen3:4b against the default qwen3:8b on the goldens (33/38 against 31/38, 9.8 s against 39.1 s per answer). The default stands because the smaller model fails two goldens the default passes, and those two are the kind that matter |
+| `backend/app/models.py` (`Run`) | what every model call records: provider, model, routing reason, prompt version and hash, decoding options, document hash, raw output, tokens, latency, error |
 
 The app's `/break` page (`src/components/break/`) is one recorded answer whose quote passed every check and still gave a
 right to the wrong party, and why the fix built for it was rejected.
