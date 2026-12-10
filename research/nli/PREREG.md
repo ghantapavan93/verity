@@ -169,4 +169,7 @@ Every model passed the canary. The small model has no feasible tau: its DEV-1 fa
 tau. Lowest feasible tau: base 0.85 (catch 149/500, false lower 15/1000), large 0.70 (catch 272/500, false lower
 19/1000). Selected by the rule: **large at tau_c = 0.70**. Full table: `results/dev-table.json`.
 
-frozen.json SHA-256: `468b2ca3f8aa81d4a871a8beb42b0ecc088980b230822fcebb33664c28549067`
+frozen.json SHA-256: `147fde3fffe2d254e6652f73e8f2b613716713312d5e50158a83226c36dd7764`
+
+(The first record of this line held `468b2ca3f8aa81d4a871a8beb42b0ecc088980b230822fcebb33664c28549067`, the hash of the same file with Windows line endings in the
+working copy. Git stores LF, so the hash above is of the bytes as committed; the content is unchanged.)
