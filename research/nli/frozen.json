@@ -1,0 +1,20 @@
+{
+  "model": "large",
+  "hub_id": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+  "revision": "b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7",
+  "label_map": {
+    "0": "entailment",
+    "1": "neutral",
+    "2": "contradiction"
+  },
+  "tau_c": 0.7,
+  "max_length": 512,
+  "truncation": "only_first; a pair longer than max_length gets no decision",
+  "threads": 4,
+  "batch": 16,
+  "premise_rule": "enclosing sentences of the verified quotes, joined in order (ContractNLI: evidence spans in document order)",
+  "per_model_lowest_feasible_tau": {
+    "base": 0.85,
+    "large": 0.7
+  }
+}

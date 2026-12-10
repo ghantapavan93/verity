@@ -162,3 +162,11 @@ they came from are not in this repository. So:
 ContractNLI release: `contract-nli.zip`, SHA-256 `e03fc77bbf8b53e2976a250e81d8a294bc3d5e5fb014521e477dee9340d6287b`,
 from https://stanfordnlp.github.io/contract-nli/ (CC BY 4.0). DEV-1 and FINAL-1 are not committed; `build_pairs.py`
 re-derives them byte for byte.
+
+## Dev selection result (step 4)
+
+Every model passed the canary. The small model has no feasible tau: its DEV-1 false-lower rate is above 2.0% at every
+tau. Lowest feasible tau: base 0.85 (catch 149/500, false lower 15/1000), large 0.70 (catch 272/500, false lower
+19/1000). Selected by the rule: **large at tau_c = 0.70**. Full table: `results/dev-table.json`.
+
+frozen.json SHA-256: `468b2ca3f8aa81d4a871a8beb42b0ecc088980b230822fcebb33664c28549067`
