@@ -165,7 +165,7 @@ def dev2() -> list[dict[str, Any]]:
     return rows
 
 
-def final3() -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def final3(check_figure: bool = True) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     import score_guards
     from app.application.save_guidance import save_guidance
     from app.application.start_run import start_run
@@ -211,7 +211,7 @@ def final3() -> tuple[list[dict[str, Any]], dict[str, Any]]:
                     }
                 )
     counts = outcome_counts(verdicts)
-    if counts != recording.replayed:
+    if check_figure and counts != recording.replayed:
         raise SystemExit(f"the replay gives {counts}, the recording states {recording.replayed}")
     return rows, counts
 

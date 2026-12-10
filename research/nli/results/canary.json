@@ -1,0 +1,71 @@
+{
+  "small": {
+    "hub_id": "cross-encoder/nli-deberta-v3-small",
+    "revision": "fa2804872c3b4bd748f38c0185cc85775361e735",
+    "label_map": {
+      "0": "contradiction",
+      "1": "entailment",
+      "2": "neutral"
+    },
+    "negation_pair": {
+      "p_contradiction": 0.9997,
+      "p_entailment": 0.0001
+    },
+    "identity_pair": {
+      "p_contradiction": 0.0007,
+      "p_entailment": 0.9957
+    },
+    "party_swap_pair_recorded_no_gate": {
+      "p_contradiction": 0.9882,
+      "p_entailment": 0.0096
+    },
+    "deterministic_on_20_dev1_pairs": true,
+    "passed": true
+  },
+  "base": {
+    "hub_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+    "revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+    "label_map": {
+      "0": "entailment",
+      "1": "neutral",
+      "2": "contradiction"
+    },
+    "negation_pair": {
+      "p_contradiction": 0.9991,
+      "p_entailment": 0.0004
+    },
+    "identity_pair": {
+      "p_contradiction": 0.0004,
+      "p_entailment": 0.9976
+    },
+    "party_swap_pair_recorded_no_gate": {
+      "p_contradiction": 0.5564,
+      "p_entailment": 0.3978
+    },
+    "deterministic_on_20_dev1_pairs": true,
+    "passed": true
+  },
+  "large": {
+    "hub_id": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+    "revision": "b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7",
+    "label_map": {
+      "0": "entailment",
+      "1": "neutral",
+      "2": "contradiction"
+    },
+    "negation_pair": {
+      "p_contradiction": 0.9962,
+      "p_entailment": 0.0021
+    },
+    "identity_pair": {
+      "p_contradiction": 0.0003,
+      "p_entailment": 0.9964
+    },
+    "party_swap_pair_recorded_no_gate": {
+      "p_contradiction": 0.9972,
+      "p_entailment": 0.0009
+    },
+    "deterministic_on_20_dev1_pairs": true,
+    "passed": true
+  }
+}
