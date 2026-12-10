@@ -1,0 +1,5 @@
+torch==2.8.0
+transformers==4.56.2
+tokenizers==0.22.1
+protobuf==6.33.0
+huggingface-hub==0.35.1

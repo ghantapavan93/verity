@@ -146,6 +146,7 @@ What each check covers, and the store-wide figures this README leaves out, are i
 | [docs/GOLDENS.md](docs/GOLDENS.md), [docs/STATUS.md](docs/STATUS.md) | evaluation: the golden set, its judge and rule, every measured claim |
 | [docs/SYSTEM_MAP.md](docs/SYSTEM_MAP.md) | architecture: every module and how a question moves through them |
 | [docs/ROUTING.md](docs/ROUTING.md) | model selection: qwen3:4b against the default qwen3:8b on the goldens (33/38 against 31/38, 9.8 s against 39.1 s per answer). The default stands because the smaller model fails two goldens the default passes, and those two are the kind that matter |
+| [docs/NLI.md](docs/NLI.md) | a pre-registered test of Hugging Face NLI models (DeBERTa-v3) as an extra lower-only check. Result: inconclusive, not wired. On ContractNLI's expert-labelled NDA test pairs the large model caught 122 of 220 contradictions (most from one hypothesis) with 18 of 968 false lowers, but it lowered 1 of 40 passes in the golden replay, caught none of the 4 recorded wrong-party answers, and ran at 991 ms p95 on CPU. Every score is committed |
 | `backend/app/models.py` (`Run`) | what every model call records: provider, model, routing reason, prompt version and hash, decoding options, document hash, raw output, tokens, latency, error |
 
 The app's `/break` page (`src/components/break/`) is one recorded answer whose quote passed every check and still gave a

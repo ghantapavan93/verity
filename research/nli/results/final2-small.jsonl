@@ -1,0 +1,8 @@
+{"id": "v1:Q-1:3360dbc4dfc445cd", "p_contradiction": 0.005753, "p_entailment": 0.000435, "truncated": false}
+{"id": "v1:Q-15:a10bf0fbe55c4030", "p_contradiction": 0.000568, "p_entailment": 0.000376, "truncated": false}
+{"id": "v1:Q-3:bc6d37b9641a47da", "p_contradiction": 0.18821, "p_entailment": 0.166846, "truncated": false}
+{"id": "v1:Q-4:331c0c397b59437a", "p_contradiction": 0.00158, "p_entailment": 0.000127, "truncated": false}
+{"id": "v2:Q-1:ae454ec946be4a71", "p_contradiction": 0.005753, "p_entailment": 0.000435, "truncated": false}
+{"id": "v2:Q-15:ed400c4ffd664878", "p_contradiction": 0.000568, "p_entailment": 0.000376, "truncated": false}
+{"id": "v2:Q-3:534f4d6f81a345cf", "p_contradiction": 0.18821, "p_entailment": 0.166846, "truncated": false}
+{"id": "v2:Q-4:a9523db731384083", "p_contradiction": 0.00158, "p_entailment": 0.000127, "truncated": false}

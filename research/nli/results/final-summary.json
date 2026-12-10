@@ -1,0 +1,181 @@
+{
+  "frozen": {
+    "model": "large",
+    "hub_id": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+    "revision": "b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7",
+    "label_map": {
+      "0": "entailment",
+      "1": "neutral",
+      "2": "contradiction"
+    },
+    "tau_c": 0.7,
+    "max_length": 512,
+    "truncation": "only_first; a pair longer than max_length gets no decision",
+    "threads": 4,
+    "batch": 16,
+    "premise_rule": "enclosing sentences of the verified quotes, joined in order (ContractNLI: evidence spans in document order)",
+    "per_model_lowest_feasible_tau": {
+      "base": 0.85,
+      "large": 0.7
+    }
+  },
+  "frozen_sha256": "147fde3fffe2d254e6652f73e8f2b613716713312d5e50158a83226c36dd7764",
+  "models": {
+    "large": {
+      "role": "primary",
+      "final1": {
+        "contradictions": 220,
+        "caught": 122,
+        "catch_rate": 0.5545454545454546,
+        "catch_wilson95": [
+          0.48849258258675454,
+          0.6187261611010488
+        ],
+        "entailments": 968,
+        "false_lowered": 18,
+        "false_lower_rate": 0.01859504132231405,
+        "false_lower_wilson95": [
+          0.011794130363684745,
+          0.02920171155999771
+        ],
+        "overall_lowering_rate": 0.11784511784511785,
+        "p_catch_above_matched_random": 6.3377350508551914e-55,
+        "truncated": 0,
+        "truncated_rate": 0.0
+      },
+      "final2": {
+        "rows": 8,
+        "wrong_party_caught": 0,
+        "truncated": 0,
+        "lowered_ids": []
+      },
+      "final3": {
+        "must_not_lower": 40,
+        "must_not_lower_lowered": [
+          {
+            "id": "g05:1",
+            "p": 0.982667,
+            "hypothesis": "The exclusions in \u00a78.2 apply to all liability, including tort, contract, breach of statutory duty, or otherwise. This is found in \u00a78.3."
+          }
+        ],
+        "lowered_in_failing_goldens": [],
+        "truncated": 0,
+        "truncated_rate": 0.0,
+        "replay_with_check": {
+          "passes": 37,
+          "of": 44,
+          "fails": [
+            "g08",
+            "g11",
+            "g12",
+            "g26",
+            "g30",
+            "g35",
+            "g42"
+          ],
+          "lowered": [
+            "g14",
+            "g28",
+            "g38",
+            "g43"
+          ]
+        },
+        "replay_lowered": 1
+      },
+      "latency_ms": {
+        "pairs": 200,
+        "p50": 533.8257000003068,
+        "p95": 990.6092000019271
+      }
+    },
+    "small": {
+      "role": "secondary",
+      "final1": {
+        "contradictions": 220,
+        "caught": 111,
+        "catch_rate": 0.5045454545454545,
+        "catch_wilson95": [
+          0.43896912281188727,
+          0.5699657724954297
+        ],
+        "entailments": 968,
+        "false_lowered": 54,
+        "false_lower_rate": 0.05578512396694215,
+        "false_lower_wilson95": [
+          0.04300526655869555,
+          0.07207673349963806
+        ],
+        "overall_lowering_rate": 0.1388888888888889,
+        "p_catch_above_matched_random": 6.0860955157847e-38,
+        "truncated": 0,
+        "truncated_rate": 0.0
+      },
+      "final2": {
+        "rows": 8,
+        "wrong_party_caught": 0,
+        "truncated": 0,
+        "lowered_ids": []
+      },
+      "final3": {
+        "must_not_lower": 40,
+        "must_not_lower_lowered": [],
+        "lowered_in_failing_goldens": [
+          {
+            "id": "g12:0",
+            "p": 0.999041,
+            "hypothesis": "The Provider indemnifies the Customer for third-party intellectual property claims related to the Cloud Service. The Customer indemnifies the Provider for third-party intellectual property claims related to the Customer Content."
+          }
+        ],
+        "truncated": 0,
+        "truncated_rate": 0.0
+      }
+    },
+    "base": {
+      "role": "secondary",
+      "final1": {
+        "contradictions": 220,
+        "caught": 80,
+        "catch_rate": 0.36363636363636365,
+        "catch_wilson95": [
+          0.30291519938046907,
+          0.4290379414000225
+        ],
+        "entailments": 968,
+        "false_lowered": 21,
+        "false_lower_rate": 0.02169421487603306,
+        "false_lower_wilson95": [
+          0.014232505372531354,
+          0.03293718306237203
+        ],
+        "overall_lowering_rate": 0.08501683501683502,
+        "p_catch_above_matched_random": 2.5632324949073778e-30,
+        "truncated": 0,
+        "truncated_rate": 0.0
+      },
+      "final2": {
+        "rows": 8,
+        "wrong_party_caught": 0,
+        "truncated": 0,
+        "lowered_ids": []
+      },
+      "final3": {
+        "must_not_lower": 40,
+        "must_not_lower_lowered": [],
+        "lowered_in_failing_goldens": [
+          {
+            "id": "g12:0",
+            "p": 0.995991,
+            "hypothesis": "The Provider indemnifies the Customer for third-party intellectual property claims related to the Cloud Service. The Customer indemnifies the Provider for third-party intellectual property claims related to the Customer Content."
+          }
+        ],
+        "truncated": 0,
+        "truncated_rate": 0.0
+      }
+    }
+  },
+  "baseline_policy_v23": {
+    "final1_caught": 27,
+    "final1_false_lowered": 85,
+    "final2_wrong_party_caught": 0
+  }
+}
