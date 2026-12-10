@@ -135,3 +135,30 @@ Wire it off by default as a new status source with its own name (a checker model
 `lower()` after the existing checks, policy-v24 only when enabled, torch kept out of `requirements.lock`, and CI
 replaying recorded scores keyed by `sha256(revision, premise, hypothesis)` so no model runs in CI. Wiring is judged by
 zero changed outcomes when off and full parity with the offline decisions when on.
+
+## Amendment 1 (2026-12-10, after the pair files were built, before any model was downloaded)
+
+The break record (`src/components/break/break-record.json`) keeps the question, conclusion and quotes of its 8 unseen
+`wrong_party` rows only. Its 32 unseen `correct` rows carry labels and party names but no text, and the evaluation files
+they came from are not in this repository. So:
+
+- FINAL-2 is the 8 `wrong_party` rows. It is **secondary and has no gate**: catches out of 8 are reported next to
+  policy-v23's on the same rows. The "at most 1 of 32 correct rows lowered" threshold is dropped, because it cannot be
+  measured, and FINAL-2 is removed from the failure list.
+- False lowers on real model answers therefore rest on FINAL-3 alone (40 must-not-lower findings).
+- `export_break_record.py` describes these labels as AI-assisted. They predate this experiment; they are not
+  independent human labels, and are reported as such.
+
+## Frozen pair files (built by `build_pairs.py` with no NLI model on the machine)
+
+| Set | Pairs | Composition | SHA-256 |
+|---|---|---|---|
+| DEV-1 | 1,500 | 500 Contradiction, 1,000 Entailment (ContractNLI train + dev, seed 2026) | `85db7a09c6292105a0ffdc33e78d3e5eb926a51b70adb2c2b7624e2714ecdce1` |
+| DEV-2 | 167 | guard corpus without the injection family: 98 pass kept, 62 lower caught, 5 lower missed, 2 pass lowered by policy-v23 | `8b18882d4526addb2b87d5e39eaada9f281998a9425ba33a4f9b321b7a91f679` |
+| FINAL-1 | 1,188 | **220 Contradiction** (power rule met: >= 80), 968 Entailment (ContractNLI test, all) | `de2609d6596c44313482cc5e5bf782d574d956ca91f5d1b5b0073f30b38cb6e7` |
+| FINAL-2 | 8 | 8 wrong_party (amendment 1) | `1ddfa1744e741bd3b96ee6560d8b9f0fc8001709c25d331b90552675939d072e` |
+| FINAL-3 | 65 | 65 findings of the 6c replay (37 of 44, as the recording states); **40 must-not-lower** | `6c750039bc2990e3665c28638d0405792db037e94fc6a0530d237c0a709305c7` |
+
+ContractNLI release: `contract-nli.zip`, SHA-256 `e03fc77bbf8b53e2976a250e81d8a294bc3d5e5fb014521e477dee9340d6287b`,
+from https://stanfordnlp.github.io/contract-nli/ (CC BY 4.0). DEV-1 and FINAL-1 are not committed; `build_pairs.py`
+re-derives them byte for byte.
