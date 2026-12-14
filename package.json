@@ -15,7 +15,7 @@
     "api:types": "openapi-typescript openapi.json -o src/lib/api.schema.ts"
   },
   "dependencies": {
-    "framer-motion": "^13.4.4",
+    "framer-motion": "^15.0.2",
     "next": "16.5.0",
     "react": "19.2.8",
     "react-dom": "19.2.8"
